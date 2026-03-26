@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q4 Seatwork 1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    h1{
+        color: rgb(13, 75, 130);
+    }
+
+    .card{
+        max-width: 700px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 40px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- card & texts -->
+    <div class="container mt-5">
+
+    <h1 class="text-center">Login Authentication Page</h1>
+    <p class="text-center">Enter here:</p>
+
+    <div class="card">
+    <input type="text" id="username" class="form-control mb-2" placeholder="Username">
+    <input type="password" id="password" class="form-control mb-2" placeholder="Password">
+
+    <div class="form-check mb-2">
+    <input class="form-check-input" type="checkbox" id="checkboxID">
+    <label class="form-check-label">Keep me logged in</label>
+    </div>
+
+    <button class="btn btn-primary" onclick="login()">Login</button>
+
+    <p class="text-center" id="message"></p>
+<!-- function stuff -->
+<script>
+
+function login(){
+
+var username = document.getElementById("username").value;
+var password = document.getElementById("password").value;
+
+switch(true){
+
+    case (username == "cabs" && password == "mkns"):
+        check();
+    break;
+
+    case (username == "" || password == ""):
+        alert("Please fill in both fields");
+    break;
+
+    default:
+        alert("Incorrect! Try again!");
+    break;
+}
+
+}
+
+function check(){
+
+let variable_name = document.getElementById("checkboxID").checked;
+
+switch(variable_name){
+
+    case true:
+        document.getElementById("message").innerHTML = "Access Granted!";
+    break;
+
+    case false:
+        alert("Confirm the checkbox");
+    break;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
